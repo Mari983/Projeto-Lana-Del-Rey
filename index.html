@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lana Del Rey - Ecos Cinematográficos</title>
+
+  <!-- CSS Bootstrap -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rosa: #d4a5a5;
+      --roxo: #6a1e55;
+      --fundo: #0a0a0a;
+      --texto: #f0e6d2;
+      --glass: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      scroll-behavior: smooth;
+      font-size: 1rem;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body.alto-contraste {
+      background-color: #f5f5f5 !important;
+      color: #111 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+    body.alto-contraste header,
+    body.alto-contraste section,
+    body.alto-contraste footer {
+      background-color: #fff !important;
+      color: #111 !important;
+      box-shadow: none !important;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.8rem 0;
+    }
+
+    .nav-link {
+      color: #fff;
+      font-weight: 600;
+      transition: color 0.3s;
+      margin: 0 0.5rem;
+    }
+
+    .nav-link:hover {
+      color: var(--rosa);
+    }
+
+    .inicio-fundo {
+      background: linear-gradient(to bottom right, rgba(212,165,165,0.3), rgba(106,30,85,0.3)), url('img/lana-banner.jpg');
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      padding: 100px 20px;
+      text-align: center;
+      margin-top: 80px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+    }
+
+    h1, h2 {
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(212,165,165,0.8);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, var(--rosa), var(--roxo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .botao-inicio {
+      background: linear-gradient(90deg, var(--rosa), var(--roxo));
+      border-radius: 30px;
+      border: none;
+      padding: 0.8em 2em;
+      color: white;
+      font-weight: bold;
+      transition: 0.4s;
+      box-shadow: 0 0 15px rgba(212,165,165,0.7);
+    }
+
+    .botao-inicio:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(212,165,165,1);
+    }
+
+    section {
+      margin-top: 80px;
+    }
+
+    .glass-box {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      margin-bottom: 3rem;
+    }
+
+    /* Discografia */
+    .discografia-container {
+      display: flex;
+      flex-wrap: nowrap; /* Mantém em linha */
+      gap: 1.5rem;
+      justify-content: center;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+
+    .discografia-item {
+      flex: 0 0 220px; /* Quadrados menores */
+      background: var(--glass);
+      border-radius: 15px;
+      padding: 0.8rem;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .discografia-item img {
+      width: 100%;
+      height: 180px; /* Diminuímos a altura */
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+
+    .discografia-item:hover img {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: #111;
+      color: #aaa;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--rosa);
+      margin: 0 10px;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* Menu de Acessibilidade */
+    #botao-acessibilidade {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--rosa);
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 1001;
+      color: var(--fundo);
+    }
+
+    #opcoes-acessibilidade {
+      display: none;
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      background: var(--roxo);
+      padding: 10px;
+      border-radius: 10px;
+      z-index: 1000;
+    }
+
+    #opcoes-acessibilidade.apresenta {
+      display: block;
+    }
+
+    #opcoes-acessibilidade button {
+      display: block;
+      margin: 5px 0;
+      background: var(--rosa);
+      border: none;
+      color: var(--fundo);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+
+    #opcoes-acessibilidade button:hover {
+      background: var(--roxo);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Menu de Acessibilidade -->
+  <button id="botao-acessibilidade">Acessibilidade</button>
+  <div id="opcoes-acessibilidade">
+    <button onclick="ativarAltoContraste()">Alto Contraste</button>
+    <button onclick="ajustarFonte(1.1)">A+</button>
+    <button onclick="ajustarFonte(0.9)">A-</button>
+  </div>
+
+  <header class="p-3">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#biografia">Biografia</a></li>
+        <li class="nav-item"><a class="nav-link" href="#curiosidades">Curiosidades</a></li>
+        <li class="nav-item"><a class="nav-link" href="#discografia">Discografia</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Início -->
+    <section id="inicio">
+      <div class="inicio-fundo text-white">
+        <h1>Lana Del Rey: A Voz do Cinema Sonoro</h1>
+        <a href="#biografia" class="btn botao-inicio mt-4">Conheça sua história</a>
+      </div>
+    </section>
+
+    <!-- Biografia -->
+    <section id="biografia" class="text-center">
+      <div class="glass-box">
+        <h2>Quem é Lana Del Rey?</h2>
+        <p class="mt-3">
+          <strong>Elizabeth Woolridge Grant</strong>, conhecida mundialmente como <strong>Lana Del Rey</strong>, é cantora, compositora e poetisa.
+          Sua música mistura melancolia, romantismo e crítica social, marcada por uma estética nostálgica e cinematográfica.
+        </p>
+        <p>
+          Com álbuns icônicos como <strong>"Born to Die"</strong> e <strong>"Norman Fucking Rockwell!"</strong>, Lana conquistou uma base de fãs apaixonada e respeito da crítica,
+          tornando-se uma das artistas mais influentes do século XXI.
+        </p>
+        <p>
+          Além de sua música, Lana é conhecida por seu estilo visual e influência na moda, explorando temas vintage, cultura americana e narrativa cinematográfica em seus clipes e performances.
+        </p>
+      </div>
+    </section>
+
+    <!-- Curiosidades -->
+    <section id="curiosidades" class="text-center">
+      <div class="glass-box">
+        <h2>Curiosidades</h2>
+        <ul class="list-unstyled mt-3">
+          <li>🎬 Lana Del Rey começou sua carreira como Lizzy Grant antes de adotar o nome artístico.</li>
+          <li>🏆 Recebeu várias indicações ao Grammy, consolidando seu sucesso internacional.</li>
+          <li>🎹 Além de cantora, ela compõe todas as suas músicas e já lançou poesias publicadas.</li>
+          <li>🌎 Seu estilo vintage é inspirado pelos anos 50 e 60 e pelo cinema clássico americano.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Discografia -->
+    <section id="discografia" class="text-center">
+      <div class="glass-box">
+        <h2>Discografia</h2>
+        <div class="discografia-container mt-4">
+          <div class="discografia-item">
+            <img src="img/lanadelreyborntodie.jpg" alt="Born to Die">
+            <h5>Born to Die (2012)</h5>
+            <p>O álbum que revelou Lana ao mundo, com sucessos como "Video Games" e "Born to Die".</p>
+          </div>
+          <div class="discografia-item">
+            <img src="img/Norman-Fucking-Rockwell.jpg" alt="Norman Fucking Rockwell">
+            <h5>Norman Fucking Rockwell! (2019)</h5>
+            <p>Aclamado pela crítica, mistura folk, pop e poesia em um dos melhores trabalhos da artista.</p>
+          </div>
+          <div class="discografia-item">
+            <img src="img/Lana_Del_Rey_-_Did_You_Know_That_There's_a_Tunnel_Under_Ocean_Blvd.png" alt="Tunnel Under Ocean Blvd">
+            <h5>Did You Know That There's a Tunnel Under Ocean Blvd (2023)</h5>
+            <p>Último álbum, onde Lana explora ainda mais a introspecção e a delicadeza de suas letras.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center">
+    <p class="mt-3 small">Desenvolvido por Mariana para Lana Del Rey.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ScrollReveal().reveal('.inicio-fundo, .glass-box, .discografia-item', {
+        delay: 200,
+        distance: '40px',
+        origin: 'bottom',
+        interval: 200
+      });
+    });
+
+    const botao = document.getElementById('botao-acessibilidade');
+    const opcoes = document.getElementById('opcoes-acessibilidade');
+
+    botao.addEventListener('click', () => {
+      opcoes.classList.toggle('apresenta');
+    });
+
+    function ativarAltoContraste() {
+      document.body.classList.toggle('alto-contraste');
+    }
+
+    function ajustarFonte(fator) {
+      const body = document.body;
+      const style = window.getComputedStyle(body, null).getPropertyValue('font-size');
+      const fontSize = parseFloat(style);
+      body.style.fontSize = (fontSize * fator) + 'px';
+    }
+  </script>
+
+</body>
+</html>
